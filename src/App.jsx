@@ -49,7 +49,7 @@ function App() {
         <img src="/logo.png" alt="" />
       </header>
       <Banner/>
-      <EventForm/>
+      <EventForm themes={themes}/>
       {themes.map(function (item) {
         return(
           <section key={item.id}>

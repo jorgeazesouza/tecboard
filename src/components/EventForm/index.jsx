@@ -8,7 +8,7 @@ import { Select } from '../Select'
 import { Button } from '../Button'
 
 
-export function EventForm() {
+export function EventForm({ themes }) {
   return (
     <form className="event_form">
       <FormTitle>Preencha para criar um evento:</FormTitle>
@@ -22,6 +22,17 @@ export function EventForm() {
             id="eventName"
             placeholder="Summer dev hits"
             name="eventName"
+          />
+        </Fieldset>
+        <Fieldset>
+          <Label htmlFor="cover">
+            Qual o endereço da imagem de capa?
+          </Label>
+          <InputForm
+            type="text"
+            id="cover"
+            placeholder="http://..."
+            name="cover"
           />
         </Fieldset>
         <Fieldset>
@@ -41,6 +52,7 @@ export function EventForm() {
           <Select 
             id="eventTheme" 
             name="eventTheme"
+            items={themes}
           >
           </Select>
         </Fieldset>
