@@ -9,8 +9,24 @@ import { Button } from '../Button'
 
 
 export function EventForm({ themes }) {
+
+  function handleForm(formData) {
+    console.log('Opa, ta na hora de criar um novo evento', formData)
+    const event = [
+      {
+        cover: formData.get('cover'),
+        theme: themes.find(function (item) {
+          return item.id == formData.get('eventTheme')
+        }),
+        date: new Date(formData.get('eventDate')),
+        title: formData.get('eventName')
+      }
+    ]
+    console.log("esse é o evento", event)
+  }
+  
   return (
-    <form className="event_form">
+    <form className="event_form" action={handleForm}>
       <FormTitle>Preencha para criar um evento:</FormTitle>
       <div className="field">
         <Fieldset>
