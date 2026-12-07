@@ -1,4 +1,5 @@
 import './App.css'
+import { useState } from 'react'
 import { Banner } from './components/Banner'
 import { EventCard } from './components/EventCard'
 import { EventForm } from './components/EventForm'
@@ -7,6 +8,7 @@ import { FormTheme } from './components/FormTheme'
 // no react, componentes são FUNÇÕES
 
 function App() {
+  
   const themes = [
     {
       id: 1,
@@ -34,14 +36,20 @@ function App() {
     }
   ]
 
-  const events = [
+  const [events, setEvents] = useState([
     {
       cover: 'https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png',
       theme: themes[0],
       date: new Date(),
       title: 'Mulheres no Front'
     }
-  ]
+  ])
+
+  function addEvent(event) {
+    // events.push(event)
+    // console.log('eventos =>', events)
+    setEvents([...events, event])
+  }
   
   return (
     <main>
@@ -49,15 +57,24 @@ function App() {
         <img src="/logo.png" alt="" />
       </header>
       <Banner/>
-      <EventForm themes={themes}/>
-      {themes.map(function (item) {
-        return(
-          <section key={item.id}>
-            <FormTheme theme={item}/>
-            <EventCard event={events[0]}/>
-          </section>
-        )
-      })}
+      <EventForm 
+        themes={themes} 
+        handleSubmit={addEvent}
+      />
+      <section className="container">
+        {themes.map(function (item) {
+          return(
+            <section key={item.id}>
+              <FormTheme theme={item}/>
+              <div className="events">
+              {events.map(function (item, index) {
+                return <EventCard event={item} key={index}/>
+              })}
+              </div>
+            </section>
+          )
+        })}
+      </section>
     </main>
   )
 }
